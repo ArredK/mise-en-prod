@@ -1,0 +1,27 @@
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [ main ]  # Ou master
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: self-hosted  # Votre runner debian-git
+    steps:
+    - uses: actions/checkout@v4
+    
+    # Si HTML statique simple
+    - name: Upload Pages Artifact
+      uses: actions/upload-pages-artifact@v4
+      with:
+        path: ./  # Dossier avec index.html
+        
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
